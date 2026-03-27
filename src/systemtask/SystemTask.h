@@ -60,6 +60,7 @@ namespace Pinetime {
                  Drivers::Cst816S& touchPanel,
                  Controllers::Battery& batteryController,
                  Controllers::Ble& bleController,
+                 Controllers::CalendarController& calendarController,
                  Controllers::DateTime& dateTimeController,
                  Controllers::StopWatchController& stopWatchController,
                  Controllers::AlarmController& alarmController,
@@ -109,6 +110,7 @@ namespace Pinetime {
       Pinetime::Controllers::Battery& batteryController;
 
       Pinetime::Controllers::Ble& bleController;
+      Pinetime::Controllers::CalendarController& calendarController;
       Pinetime::Controllers::DateTime& dateTimeController;
       Pinetime::Controllers::StopWatchController& stopWatchController;
       Pinetime::Controllers::AlarmController& alarmController;

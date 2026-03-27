@@ -20,6 +20,8 @@ namespace Pinetime {
       Music,
       Paint,
       Paddle,
+      SmartHome,
+      Timeline,
       Twos,
       HeartRate,
       Navigation,

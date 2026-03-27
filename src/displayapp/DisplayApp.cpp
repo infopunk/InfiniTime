@@ -15,6 +15,8 @@
 #include "displayapp/screens/FirmwareValidation.h"
 #include "displayapp/screens/InfiniPaint.h"
 #include "displayapp/screens/Paddle.h"
+#include "displayapp/screens/SmartHome.h"
+#include "displayapp/screens/Timeline.h"
 #include "displayapp/screens/StopWatch.h"
 #include "displayapp/screens/Metronome.h"
 #include "displayapp/screens/Music.h"
@@ -79,6 +81,7 @@ DisplayApp::DisplayApp(Drivers::St7789& lcd,
                        const Drivers::Cst816S& touchPanel,
                        const Controllers::Battery& batteryController,
                        const Controllers::Ble& bleController,
+                       Controllers::CalendarController& calendarController,
                        Controllers::DateTime& dateTimeController,
                        const Drivers::Watchdog& watchdog,
                        Pinetime::Controllers::NotificationManager& notificationManager,
@@ -96,6 +99,7 @@ DisplayApp::DisplayApp(Drivers::St7789& lcd,
     touchPanel {touchPanel},
     batteryController {batteryController},
     bleController {bleController},
+    calendarController {calendarController},
     dateTimeController {dateTimeController},
     watchdog {watchdog},
     notificationManager {notificationManager},
@@ -113,6 +117,7 @@ DisplayApp::DisplayApp(Drivers::St7789& lcd,
     timer(this, TimerCallback),
     controllers {batteryController,
                  bleController,
+                 calendarController,
                  dateTimeController,
                  notificationManager,
                  heartRateController,
@@ -429,6 +434,9 @@ void DisplayApp::Refresh() {
                 break;
               case TouchEvents::SwipeRight:
                 LoadNewScreen(Apps::QuickSettings, DisplayApp::FullRefreshDirections::RightAnim);
+                break;
+              case TouchEvents::SwipeLeft:
+                LoadNewScreen(Apps::SmartHome, DisplayApp::FullRefreshDirections::LeftAnim);
                 break;
               case TouchEvents::DoubleTap:
                 PushMessageToSystemTask(System::Messages::GoToSleep);

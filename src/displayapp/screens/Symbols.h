@@ -70,6 +70,11 @@ namespace Pinetime {
 
         static constexpr const char* flashlight = "\xEF\x80\x8B";
         static constexpr const char* paintbrushLg = "\xEE\x90\x8A";
+
+        static constexpr const char* lightOn = "\xEE\x83\xB0";
+        static constexpr const char* lightOff = "\xEE\x83\xB0";
+
+        static constexpr const char* calendar = "\xEE\xAF\x8C";
       }
     }
   }

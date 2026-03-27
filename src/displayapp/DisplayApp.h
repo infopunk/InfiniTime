@@ -7,6 +7,7 @@
 #include "displayapp/apps/Apps.h"
 #include "displayapp/LittleVgl.h"
 #include "displayapp/TouchEvents.h"
+#include "components/calendar/CalendarController.h"
 #include "components/brightness/BrightnessController.h"
 #include "components/motor/MotorController.h"
 #include "components/firmwarevalidator/FirmwareValidator.h"
@@ -57,6 +58,7 @@ namespace Pinetime {
                  const Drivers::Cst816S&,
                  const Controllers::Battery& batteryController,
                  const Controllers::Ble& bleController,
+                 Controllers::CalendarController& calendarController,
                  Controllers::DateTime& dateTimeController,
                  const Drivers::Watchdog& watchdog,
                  Pinetime::Controllers::NotificationManager& notificationManager,
@@ -87,6 +89,7 @@ namespace Pinetime {
       const Pinetime::Drivers::Cst816S& touchPanel;
       const Pinetime::Controllers::Battery& batteryController;
       const Pinetime::Controllers::Ble& bleController;
+      Pinetime::Controllers::CalendarController& calendarController;
       Pinetime::Controllers::DateTime& dateTimeController;
       const Pinetime::Drivers::Watchdog& watchdog;
       Pinetime::System::SystemTask* systemTask = nullptr;

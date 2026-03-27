@@ -25,6 +25,7 @@ namespace Pinetime {
     class Settings;
     class Battery;
     class Ble;
+    class CalendarController;
     class DateTime;
     class NotificationManager;
     class HeartRateController;
